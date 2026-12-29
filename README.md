@@ -17,7 +17,7 @@ Modes:
 Production deployment, publishing, spending money and destructive data changes are deliberately outside the agent's authority.
 
 ### 2. Raven Site Guardian
-Scheduled browser agent for public-site health. It checks Raven SaaS sites plus the AdSense sites for obvious live problems, including browser errors, heading/structure problems, mobile overflow, broken navigation and `ads.txt` availability.
+The scheduled Raven Site Guardian now uses a deterministic, provider-free HTTP public smoke. It checks the hub, each SaaS public entry point, selected read-only JSON health or capability contracts, and the Store Ops explicit publish gate. The old Codex/browser workflow is archived under `docs/retired-workflows/` following verified provider authentication failures. Restore and recompile it only after an owner-approved decision on credentials, cost and distinct coverage. Public checks cannot verify browser layout, account isolation, authenticated jobs, paid generation, billing, publishing or sales. AdSense monitoring remains unchanged and separate.
 
 ### 3. Raven Affiliate Scout
 Research agent for finding complementary affiliate products and programs that fit Raven/ADG products and websites. It produces actionable opportunities, not random affiliate spam. It does not join programs or accept terms automatically.
@@ -82,7 +82,7 @@ The core GitHub agent fleet needs these repository secrets:
 1. `OPENAI_API_KEY` — used by the Affiliate Scout and Marketing Worker through the Codex engine. `CODEX_API_KEY` may be used instead if preferred.
 2. `GH_AW_GITHUB_TOKEN` — a fine-grained GitHub PAT scoped only to the Raven SaaS repositories, used by the Maintainer for cross-repository checkout and draft repair PRs.
 
-The SaaS Maintainer and Site Guardian use GitHub's recommended `copilot-requests: write` permission, so they do not require a separate Copilot PAT.
+The current deterministic Site Guardian requires no inference credentials or third-party accounts. The remaining manually dispatched Codex/workflow agents require valid, approved credentials; do not assume old secrets still work.
 
 ### Browser Use setup for the Art Marketplace Agent
 
@@ -99,6 +99,7 @@ Marketplace passwords should not be stored in this repo or passed to the agent. 
 
 Never paste a secret into chat, issues or source code. Add secrets in **GitHub → Raven-Sharp-QA-Agent → Settings → Secrets and variables → Actions**.
 
-The Markdown agent workflows in `.github/workflows/*.md` are compiled into hardened `.lock.yml` workflows. The compiler stages generated output for promotion because the default Actions app cannot itself write workflow files.
+The Markdown agent workflows in `.github/workflows/*.md` are compiled into hardened `.lock.yml` workflows. The compiler is manually dispatched and stages generated output for promotion; do not run it inadvertently when an agent Markdown source changes. The archived browser guardian is not part of the active compilation set.
 
 A separate deterministic `ads-txt-monitor.yml` checks the three AdSense sites every six hours and does not need an AI key.
+
